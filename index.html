@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노트북 자산 대장 도움말</title>
+<meta name="claude:search" content="교육용 노트북 40대를 관리하는 구글 시트 자산 대장의 사용 안내 페이지입니다. 가용 조회, 교육 일정 등록, 출고·반납 처리, 수리 상태 관리, 오류 대처, 관리자 설정을 단계별로 설명하고, 각 단계의 시트 화면과 입력창을 재현한 그림을 번호와 함께 보여 줍니다. 상단 검색과 상황별 바로가기가 있는 헬프센터 형태의 매뉴얼입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1311);--ink:light-dark(#10201c,#e7efec);--soft:light-dark(#4d5f5a,#a9bab5);--line:light-dark(#dfe7e4,#22312d);--panel:light-dark(#f3f7f5,#131d1a);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--hl:light-dark(#e6f5c8,#23402f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:700}
+a{color:inherit}
+code,kbd{font:600 .92em/1 "Inter Tight",Pretendard,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;border-bottom:1px solid #0b5a4e}
+.top .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px max(16px,4vw)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap;text-decoration:none}
+.top nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.top nav a{text-decoration:none;padding:8px 12px;border-radius:8px;color:#d7ebe5;white-space:nowrap;font-size:15px}
+.top nav a:hover,.top nav a:focus-visible{background:#0b5a4e;color:#fff;outline:none}
+@media(max-width:720px){.top nav{display:none}}
+</style>
+<header class="top"><div class="in">
+  <a class="brand" href="#top">
+    <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><rect x="4" y="2" width="22" height="15" rx="2" fill="#e6f5c8"/><rect x="6.5" y="4.5" width="17" height="10" rx="1" fill="#00463c"/><path d="M1 19h28l-2 3H3z" fill="#e6f5c8"/></svg>
+    노트북 자산 대장 도움말
+  </a>
+  <nav aria-label="주요 메뉴">
+    <a href="#availability">가용 조회</a><a href="#checkout">출고</a><a href="#return">반납</a><a href="#status">상태 관리</a><a href="#trouble">문제 해결</a>
+  </nav>
+</div></header>
+
+<style>
+/* 시트·대화상자 재현 화면 공통 (항상 밝은 화면) */
+.ss{font:12.5px/1.35 Arial,Pretendard,sans-serif;color:#202124;background:#fff;border:1px solid #d3d7d6;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px #0000001f;color-scheme:light}
+.ss .tb{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f1f3f4;border-bottom:1px solid #dadce0;font-size:13px;color:#3c4043}
+.ss .tb svg{flex:none}
+.ss .mb{display:flex;gap:2px;padding:4px 8px;border-bottom:1px solid #e3e5e8;font-size:13px;color:#3c4043;overflow-x:auto;white-space:nowrap}
+.ss .mb span{padding:3px 7px;border-radius:4px}
+.ss .mb .on{background:#e8f0fe;color:#1a3e8c;font-weight:700}
+.ss .gw{overflow-x:auto}
+.g{border-collapse:collapse;font-size:12.5px;width:max-content;min-width:100%}
+.g th,.g td{border:1px solid #e2e3e3;padding:4px 8px;height:25px;white-space:nowrap;text-align:left;font-weight:400;color:#202124;background:#fff}
+.g th{background:#f8f9fa;color:#5f6368;text-align:center;font-size:11.5px;min-width:30px}
+.g .h td{background:#1f3a5f;color:#fff;font-weight:700;text-align:center}
+.g .num{text-align:right}
+.g .y{background:#fff2cc}.g .rd{background:#f4cccc;font-weight:700}.g .yl{background:#fff2cc}
+.g .band td{background:#dce6f1;font-weight:700}
+.g .sub td{background:#f3f3f3;font-weight:700}
+.g .red{color:#cc0000;font-weight:700}
+.g .new td{background:#e8f0fe}
+.g .muted{color:#9aa0a6}
+.dd{display:inline-flex;align-items:center;gap:6px;background:#e8eaed;border-radius:12px;padding:1px 6px 1px 9px}
+.dd::after{content:"";border:4px solid transparent;border-top:5px solid #3c4043;margin-top:4px}
+.tabs{display:flex;gap:2px;padding:6px 8px 0;background:#f1f3f4;border-top:1px solid #dadce0;overflow-x:auto;white-space:nowrap;font-size:12.5px}
+.tabs span{padding:6px 12px;color:#3c4043;border-radius:6px 6px 0 0}
+.tabs .on{background:#fff;color:#188038;font-weight:700;box-shadow:inset 0 -2px #188038}
+.n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--coral);color:#fff;font:700 12.5px "Inter Tight",sans-serif;flex:none;box-shadow:0 0 0 2px #fff;vertical-align:middle}
+.dlg{background:#fff;color:#202124;border-radius:8px;box-shadow:0 12px 32px #0000003d,0 0 0 1px #dadce0;padding:20px 22px 16px;font:14px/1.55 Arial,Pretendard,sans-serif;max-width:420px;color-scheme:light}
+.dlg h4{margin:0 0 10px;font-size:17px;font-weight:400;color:#202124;display:flex;justify-content:space-between;gap:8px}
+.dlg h4 i{font-style:normal;color:#5f6368}
+.dlg p{margin:0 0 12px;white-space:pre-line;color:#3c4043}
+.dlg .fld{border:2px solid #1a73e8;border-radius:4px;padding:8px 10px;margin-bottom:14px;min-height:38px;color:#202124}
+.dlg .fld.empty{border:1px solid #c4c7c5}
+.dlg .bt{display:flex;justify-content:flex-end;gap:8px}
+.dlg .bt span{padding:7px 16px;border-radius:4px;border:1px solid #dadce0;color:#1a73e8;font-weight:700}
+.dlg .bt .pri{background:#1a73e8;border-color:#1a73e8;color:#fff}
+.toast{background:#323232;color:#fff;border-radius:6px;padding:12px 16px;font:13.5px/1.45 Arial,Pretendard,sans-serif;max-width:360px;box-shadow:0 6px 18px #0004}
+.toast b{display:block;font-size:12.5px;color:#bdc1c6;font-weight:400;margin-bottom:2px}
+.menu-pop{position:absolute;z-index:2;background:#fff;border-radius:6px;box-shadow:0 6px 20px #0003,0 0 0 1px #dadce0;padding:6px 0;font-size:13px;min-width:150px}
+.menu-pop div{padding:7px 16px;color:#202124;display:flex;align-items:center;gap:8px}
+.menu-pop hr{border:0;border-top:1px solid #e3e5e8;margin:5px 0}
+.menu-pop .hv{background:#f1f3f4}
+.shot{margin:18px 0 8px}
+.shot figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.seq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:18px 0 8px;align-items:start}
+.seq figure{margin:0;display:grid;gap:10px}
+.seq .lab{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.stage{background:light-dark(#e9efed,#1a2623);border-radius:12px;padding:clamp(14px,3vw,26px);display:grid;place-items:center}
+.stage.left{place-items:start}
+</style>
+
+<style>
+.hero{background:var(--green);color:#fff}
+.hero .in{max-width:1240px;margin:auto;padding:clamp(28px,5vw,64px) max(16px,4vw) clamp(32px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,50px);letter-spacing:-.02em}
+.hero p.lead{color:#cfe4dd;font-size:17px;max-width:34em;margin:14px 0 22px}
+.search{position:relative;max-width:520px}
+.search input{width:100%;font:16px Pretendard,sans-serif;padding:15px 16px 15px 46px;border-radius:12px;border:0;background:#fff;color:#10201c;box-shadow:0 8px 24px #0003}
+.search input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.search svg{position:absolute;left:16px;top:50%;translate:0 -50%}
+.hits{font-size:14px;color:var(--lime);margin-top:10px;min-height:1.4em}
+.hero figcaption{font-size:13px;color:#9fc4b9;margin-top:12px}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="top"><div class="in">
+  <div>
+    <h1>노트북 40대, 메뉴 세 개로 관리합니다</h1>
+    <p class="lead">수주 문의엔 <b>가용 조회</b>, 교육 전엔 <b>출고 처리</b>, 교육 후엔 <b>반납 처리</b>. 기록은 시트가 알아서 남깁니다. 단계마다 실제 화면과 같은 그림을 붙였습니다.</p>
+    <div class="search">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#00463c" stroke-width="2.2"/><path d="M13 13l5 5" stroke="#00463c" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="예: 파손, 복귀예정일, 부족, 권한" aria-label="도움말 검색" autocomplete="off">
+    </div>
+    <div class="hits" id="hits" aria-live="polite"></div>
+  </div>
+  <figure style="margin:0">
+    <div class="ss" style="position:relative">
+      <div class="tb"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M0 2a2 2 0 012-2h8l6 6v12a2 2 0 01-2 2H2a2 2 0 01-2-2z" fill="#0f9d58"/><path d="M3 9h10v7H3z" fill="#fff"/><path d="M3 11.3h10M3 13.6h10M8 9v7" stroke="#0f9d58"/></svg>노트북 자산대장</div>
+      <div class="mb"><span>파일</span><span>수정</span><span>보기</span><span>삽입</span><span>서식</span><span>데이터</span><span>도구</span><span>확장 프로그램</span><span>도움말</span><span class="on">노트북 관리</span></div>
+      <div class="menu-pop" style="right:14px;top:74px"><div class="hv">가용 조회</div><hr><div>출고 처리</div><div>반납 처리</div></div>
+      <div class="gw"><table class="g">
+        <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+        <tr><th>1</th><td style="font-weight:700;font-size:14px">노트북 가용 조회</td><td></td><td></td><td></td></tr>
+        <tr><th>3</th><td style="font-weight:700">시작일</td><td class="y num">2027-01-12</td><td></td><td></td></tr>
+        <tr><th>4</th><td style="font-weight:700">종료일</td><td class="y num">2027-01-15</td><td></td><td></td></tr>
+        <tr><th>5</th><td style="font-weight:700">필요대수</td><td class="y num">20</td><td></td><td></td></tr>
+        <tr class="band"><th>7</th><td>조회 결과</td><td></td><td></td><td></td></tr>
+        <tr><th>8</th><td style="font-weight:700">판정</td><td class="rd" colspan="3">❌ 부족 (확정 기준으로도 10대 부족)</td></tr>
+        <tr><th>9</th><td>기간 중 최소 가용 대수 (가예약 포함)</td><td>1대</td><td></td><td></td></tr>
+        <tr><th>10</th><td>기간 중 최소 가용 대수 (확정만)</td><td>10대</td><td></td><td></td></tr>
+      </table></div>
+      <div class="tabs"><span>노트북</span><span>교육일정</span><span>대여기록</span><span>상태이력</span><span class="on">가용조회</span><span>설정</span></div>
+    </div>
+    <figcaption>화면 재현 · 데이터는 모두 가상입니다</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.quick{background:var(--panel);border-bottom:1px solid var(--line)}
+.quick .in{max-width:1240px;margin:auto;padding:clamp(28px,4vw,48px) max(16px,4vw)}
+.quick h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+.quick p{color:var(--soft);margin:0 0 20px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.flow a{display:grid;gap:6px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:132px;position:relative}
+.flow a:hover,.flow a:focus-visible{border-color:var(--green);outline:none;box-shadow:0 0 0 2px var(--hl)}
+.flow b{font-size:17px}
+.flow span{color:var(--soft);font-size:14.5px;line-height:1.45}
+.flow small{font:600 13px Pretendard,sans-serif;color:light-dark(#00463c,#e6f5c8);background:var(--hl);border-radius:6px;padding:2px 8px;justify-self:start}
+.flow a:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:2px;background:var(--line)}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow a::after{display:none}}
+@media(max-width:460px){.flow{grid-template-columns:minmax(0,1fr)}}
+.also{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.also a{text-decoration:none;font-size:14.5px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--bg)}
+.also a:hover,.also a:focus-visible{border-color:var(--green);outline:none}
+</style>
+<section class="quick"><div class="in">
+  <h2>교육 한 건은 이 순서로 흘러갑니다</h2>
+  <p>지금 단계를 누르면 해당 안내로 이동합니다.</p>
+  <div class="flow">
+    <a href="#availability"><small>문의</small><b>가용 조회</b><span>그 기간에 노트북이 충분한지 판정</span></a>
+    <a href="#schedule"><small>예약</small><b>일정 등록</b><span>교육일정 탭에 한 줄 추가, 가예약 또는 확정</span></a>
+    <a href="#checkout"><small>교육 전</small><b>출고 처리</b><span>보낼 노트북을 자동 배정하고 기록</span></a>
+    <a href="#return"><small>교육 후</small><b>반납 처리</b><span>파손·누락만 입력, 일정은 자동 종료</span></a>
+    <a href="#status"><small>수시로</small><b>상태 관리</b><span>수리 입고·완료, 빨강·노랑 경고 처리</span></a>
+  </div>
+  <div class="also">
+    <a href="#start">처음 쓰는 분: 화면 구성과 규칙</a>
+    <a href="#trouble">메뉴가 안 보이거나 오류가 날 때</a>
+    <a href="#admin">관리자 설정과 복구</a>
+  </div>
+</div></section>
+
+<style>
+.wrap{max-width:1240px;margin:auto;padding:clamp(28px,4vw,56px) max(16px,4vw) 64px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.side{position:sticky;top:76px;align-self:start;display:grid;gap:2px;font-size:15px}
+.side a{text-decoration:none;color:var(--soft);padding:7px 12px;border-radius:8px;border-left:3px solid transparent}
+.side a.on{color:var(--ink);background:var(--panel);border-left-color:var(--green);font-weight:600}
+.side a:hover,.side a:focus-visible{color:var(--ink);outline:none;background:var(--panel)}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+article{max-width:860px;padding-bottom:44px;margin-bottom:44px;border-bottom:1px solid var(--line)}
+article:last-child{border-bottom:0}
+article h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.01em}
+article .sum{font-size:17.5px;margin:12px 0 22px}
+article h3{font-size:18px;margin:30px 0 10px}
+article p{margin:0 0 12px}
+.path{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:6px}
+.path b{font-weight:600}.path i{font-style:normal;color:var(--soft)}
+ol.steps{list-style:none;padding:0;margin:16px 0 0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:0 0 18px;position:relative}
+ol.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 15px "Inter Tight",sans-serif}
+ol.steps li.c::before{background:var(--coral)}
+ol.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--line)}
+ol.steps li div{padding-top:4px}
+kbd{background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px}
+.note{border-radius:10px;padding:14px 16px;margin:16px 0;background:var(--panel);border:1px solid var(--line)}
+.note b:first-child{display:block;margin-bottom:4px}
+.note.warn{background:light-dark(#fff1ee,#2a1714);border-color:light-dark(#ffc9bf,#5a2a22)}
+.tw{overflow-x:auto;margin:14px 0 6px;border:1px solid var(--line);border-radius:10px}
+.tw table{border-collapse:collapse;width:100%;font-size:15px}
+.tw th,.tw td{text-align:left;padding:11px 14px;vertical-align:top;border-bottom:1px solid var(--line)}
+.tw th{background:var(--panel);font-weight:600;font-size:14px;color:var(--soft)}
+.tw tr:last-child td{border-bottom:0}
+.tw td:first-child{font-weight:600}
+.chip{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:700;font-size:14px;white-space:nowrap}
+.ok{background:#d6f0e2;color:#0b5d3a}.mid{background:#fff1c7;color:#7a5300}.bad{background:#fde2dc;color:#8a1f10}
+.c-red{background:#f4cccc;color:#7d1a1a}.c-yel{background:#fff2cc;color:#6b5200}
+mark{background:var(--lime);color:#10201c;border-radius:3px;padding:0 2px}
+article.hide{display:none}
+.empty{display:none;padding:24px;border:1px dashed var(--line);border-radius:12px;color:var(--soft);margin-bottom:24px}
+@media(max-width:600px){.tw table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.6em;margin-inline-start:-7.9em;white-space:normal;color:var(--soft);font-weight:500}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<div class="wrap">
+<nav class="side" aria-label="도움말 목차" id="side">
+  <a href="#start">화면 구성과 규칙</a>
+  <a href="#schedule">교육 일정 등록</a>
+  <a href="#availability">가용 조회</a>
+  <a href="#checkout">출고 처리</a>
+  <a href="#return">반납 처리</a>
+  <a href="#status">노트북 상태 관리</a>
+  <a href="#trouble">문제가 생겼을 때</a>
+  <a href="#admin">관리자 설정과 복구</a>
+</nav>
+<main id="docs">
+<div class="empty" id="empty">검색어와 맞는 안내가 없습니다. 다른 단어로 찾아보거나 <a href="#trouble">문제가 생겼을 때</a>를 확인하세요.</div>
+
+<article id="start">
+  <h2>화면 구성과 꼭 지킬 규칙</h2>
+  <p class="sum">작업은 상단 메뉴 <b>노트북 관리</b>와 가용조회 탭의 <b>[조회]</b> 버튼으로만 합니다. 기록용 탭은 손대지 않는 것이 원칙입니다.</p>
+  <figure class="shot">
+    <div class="ss" style="position:relative">
+      <div class="tb"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M0 2a2 2 0 012-2h8l6 6v12a2 2 0 01-2 2H2a2 2 0 01-2-2z" fill="#0f9d58"/><path d="M3 9h10v7H3z" fill="#fff"/></svg>노트북 자산대장</div>
+      <div class="mb"><span>파일</span><span>수정</span><span>보기</span><span>삽입</span><span>서식</span><span>데이터</span><span>도구</span><span>확장 프로그램</span><span>도움말</span><span class="on"><span class="n">1</span> 노트북 관리</span></div>
+      <div class="menu-pop" style="left:min(62%,420px);top:74px"><div>가용 조회</div><hr><div>출고 처리</div><div>반납 처리</div></div>
+      <div class="gw"><table class="g">
+        <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
+        <tr class="h"><th>1</th><td>자산번호</td><td>모델</td><td>구입일</td><td>상태</td><td>복귀예정일</td><td>위치</td><td>현재 일정ID</td></tr>
+        <tr><th>2</th><td>NB-001</td><td>LG gram 15 (2023)</td><td class="num">2023-03-02</td><td><span class="dd">정상</span></td><td></td><td><span class="dd">보관</span></td><td></td></tr>
+        <tr><th>3</th><td>NB-002</td><td>LG gram 15 (2023)</td><td class="num">2023-03-02</td><td><span class="dd">정상</span></td><td></td><td><span class="dd">보관</span></td><td></td></tr>
+        <tr><th>4</th><td>NB-003</td><td>LG gram 15 (2023)</td><td class="num">2023-03-02</td><td><span class="dd">정상</span></td><td></td><td><span class="dd">보관</span></td><td></td></tr>
+      </table></div>
+      <div class="tabs"><span class="n" style="margin:4px 4px 0 0">2</span><span class="on">노트북</span><span>교육일정</span><span>대여기록</span><span>상태이력</span><span>가용조회</span><span>설정</span></div>
+    </div>
+    <figcaption><span class="n">1</span> 상단 「노트북 관리」 메뉴: 가용 조회·출고 처리·반납 처리 &nbsp; <span class="n">2</span> 하단 탭 6개 · 화면 재현</figcaption>
+  </figure>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>탭</th><th>용도</th><th>직접 입력하는 칸</th></tr></thead>
+    <tbody>
+      <tr><td>노트북</td><td>노트북 40대의 상태와 위치</td><td>상태(D), 복귀예정일(E), 비고(H)만</td></tr>
+      <tr><td>교육일정</td><td>수주·예약된 교육</td><td>새 일정 등록, 일정상태 변경</td></tr>
+      <tr><td>대여기록</td><td>출고·반납 기록</td><td>없음. 메뉴가 기록</td></tr>
+      <tr><td>상태이력</td><td>모든 변경 이력</td><td>없음. 자동 기록</td></tr>
+      <tr><td>가용조회</td><td>기간별 가용 대수 조회</td><td>노란 칸 3개</td></tr>
+      <tr><td>설정</td><td>여유일, 처리자 이름, 드롭다운 목록</td><td>처리자 이름(B4). 나머지는 관리자</td></tr>
+    </tbody>
+  </table></div>
+  <h3>꼭 지킬 규칙 다섯 가지</h3>
+  <ol class="steps">
+    <li><div>작업 전에 설정 탭 <b>B4에 본인 이름</b>이 있는지 확인합니다. 출고·반납·상태 변경 기록의 처리자로 남습니다.</div></li>
+    <li><div>출고와 반납은 <b>반드시 메뉴로</b> 처리합니다. 노트북 탭의 위치(F)와 현재 일정ID(G)는 손으로 바꾸지 않습니다.</div></li>
+    <li><div>대여기록과 상태이력은 <b>고치거나 지우지 않습니다.</b> 잘못 처리했다면 관리자에게 알립니다.</div></li>
+    <li><div>각 탭의 제목 줄(1행) 위에 행을 넣거나, 표 아래에 합계·메모 같은 다른 내용을 쓰지 않습니다. 메뉴가 엉뚱한 칸에 기록합니다.</div></li>
+    <li><div>메뉴를 처음 쓰면 권한 승인 창이 뜹니다. <a href="#trouble">문제가 생겼을 때</a>의 순서대로 허용합니다.</div></li>
+  </ol>
+</article>
+
+<article id="schedule">
+  <h2>교육 일정 등록</h2>
+  <p class="sum">교육이 잡히면 교육일정 탭 맨 아래 빈 행에 한 줄을 추가합니다. 가용 조회와 출고는 이 표를 기준으로 움직입니다.</p>
+  <ol class="steps">
+    <li class="c"><div>교육일정 탭 맨 아래 첫 빈 행에 일정ID부터 담당자까지 입력합니다. 일정ID는 마지막 번호 다음 번호입니다.</div></li>
+    <li class="c"><div>일정상태(G열)는 드롭다운에서 고릅니다. 협의 중이면 <b>가예약</b>, 계약이 끝나면 <b>확정</b>.</div></li>
+  </ol>
+  <figure class="shot">
+    <div class="ss" style="position:relative">
+      <div class="gw"><table class="g">
+        <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr>
+        <tr class="h"><th>1</th><td>일정ID</td><td>고객사</td><td>교육명</td><td>시작일</td><td>종료일</td><td>필요대수</td><td>일정상태</td><td>담당자</td></tr>
+        <tr><th>14</th><td>EV-013</td><td>다온금융</td><td>파이썬 업무 자동화 심화</td><td class="num">2027-02-17</td><td class="num">2027-02-19</td><td class="num">24</td><td><span class="dd">확정</span></td><td>이도윤</td></tr>
+        <tr><th>15</th><td>EV-014</td><td>푸른바이오</td><td>AI 리터러시 전사 교육</td><td class="num">2027-02-23</td><td class="num">2027-02-25</td><td class="num">30</td><td><span class="dd">가예약</span></td><td>박서연</td></tr>
+        <tr class="new"><th>16</th><td><span class="n">1</span> EV-015</td><td>한빛물산</td><td>실무 생성형 AI 활용 (3기)</td><td class="num">2027-03-02</td><td class="num">2027-03-04</td><td class="num">25</td><td><span class="n">2</span> <span class="dd">가예약</span></td><td>박서연</td></tr>
+        <tr><th>17</th><td></td><td></td><td></td><td></td><td></td><td></td><td style="height:118px"></td><td></td></tr>
+      </table></div>
+      <div class="menu-pop" style="right:min(9%,80px);bottom:8px;min-width:110px"><div class="hv">가예약</div><div>확정</div><div>종료</div><div>취소</div></div>
+    </div>
+    <figcaption>새 행(16행)을 입력하고 일정상태를 드롭다운에서 고르는 모습 · 화면 재현</figcaption>
+  </figure>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>열</th><th>입력 예</th><th>규칙</th></tr></thead>
+    <tbody>
+      <tr><td>일정ID</td><td>EV-015</td><td>마지막 번호 다음, 숫자는 세 자리. 다른 일정과 겹치면 안 됨</td></tr>
+      <tr><td>시작일 · 종료일</td><td>2027-03-02 · 2027-03-04</td><td>교육 기간 그대로. 세팅·회수 여유일은 자동 계산</td></tr>
+      <tr><td>필요대수</td><td>25</td><td>숫자만</td></tr>
+      <tr><td>일정상태</td><td>가예약</td><td>협의 중이면 가예약, 계약이 끝나면 확정</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>바뀌면 고치고, 취소되면 상태만 바꿉니다</b>일정이 바뀌면 같은 행을 고칩니다. 취소되면 일정상태를 <b>취소</b>로 바꾸고 행은 지우지 않습니다. 종료·취소 일정은 가용 계산에서 빠지며, <b>종료</b>는 반납 처리가 자동으로 바꿉니다.</div>
+</article>
+
+<article id="availability">
+  <h2>수주 문의가 왔을 때: 가용 조회</h2>
+  <p class="sum">교육 기간과 필요 대수를 넣고 [조회]를 누르면 바로 판정이 나옵니다. 조회는 아무것도 바꾸지 않으니 몇 번이든 눌러도 됩니다.</p>
+  <span class="path"><b>가용조회 탭</b><i>›</i><b>[조회]</b><i>또는</i><b>노트북 관리</b><i>›</i><b>가용 조회</b></span>
+  <ol class="steps">
+    <li class="c"><div>노란 칸에 입력합니다: <b>B3 시작일</b>, <b>B4 종료일</b>, <b>B5 필요대수</b>. 날짜는 교육 기간 그대로 넣습니다.</div></li>
+    <li class="c"><div><b>[조회]</b> 버튼을 누릅니다.</div></li>
+    <li class="c"><div>8행부터 판정과 결과가 채워집니다. 다른 탭에서 메뉴로 실행했다면 가용조회 탭으로 이동해 확인합니다.</div></li>
+  </ol>
+  <figure class="shot">
+    <div class="ss">
+      <div class="gw"><table class="g">
+        <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
+        <tr><th>1</th><td style="font-weight:700;font-size:14px">노트북 가용 조회</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>3</th><td style="font-weight:700">시작일</td><td class="y num"><span class="n" style="float:left">1</span>2027-01-12</td><td></td><td class="muted" colspan="4" style="font-style:italic">노란 칸에 입력 후 [조회] 버튼 또는 메뉴 「노트북 관리 → 가용 조회」</td></tr>
+        <tr><th>4</th><td style="font-weight:700">종료일</td><td class="y num">2027-01-15</td><td></td><td rowspan="2" style="padding:6px"><span style="display:inline-flex;align-items:center;gap:6px"><span style="background:#f2a23c;color:#202124;border-radius:6px;padding:8px 22px;font-size:14px">조회</span><span class="n">2</span></span></td><td></td><td></td><td></td></tr>
+        <tr><th>5</th><td style="font-weight:700">필요대수</td><td class="y num">20</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="band"><th>7</th><td>조회 결과</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>8</th><td style="font-weight:700"><span class="n">3</span> 판정</td><td class="rd" colspan="2">❌ 부족 (확정 기준으로도 10대 부족)</td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>9</th><td>기간 중 최소 가용 대수 (가예약 포함)</td><td>1대</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>10</th><td>기간 중 최소 가용 대수 (확정만)</td><td>10대</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>11</th><td>가장 빠듯한 날</td><td colspan="2">2027-01-14 (목) · 교육</td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>12</th><td>적용한 여유일</td><td>세팅 1일 / 회수 1일</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="band"><th>14</th><td>겹치는 일정 (2건)</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="sub"><th>15</th><td>일정ID</td><td>고객사</td><td>교육명</td><td>교육기간</td><td>대수</td><td>상태</td><td>점유기간(여유일 포함)</td></tr>
+        <tr><th>16</th><td>EV-004</td><td>푸른바이오</td><td>파이썬 데이터 분석 입문</td><td>2027-01-12 ~ 2027-01-14</td><td class="num">25</td><td>확정</td><td>2027-01-11 (월) ~ 2027-01-15 (금)</td></tr>
+        <tr><th>17</th><td>EV-005</td><td>미래로건설</td><td>팀장 대상 AI 리더십</td><td>2027-01-15 ~ 2027-01-15</td><td class="num">10</td><td>가예약</td><td>2027-01-14 (목) ~ 2027-01-16 (토)</td></tr>
+        <tr class="band"><th>19</th><td>일별 현황</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="sub"><th>20</th><td>날짜</td><td>구분</td><td>사용 가능</td><td>확정 사용</td><td>가예약 사용</td><td>가용(확정만)</td><td>가용(가예약 포함)</td></tr>
+        <tr><th>21</th><td>2027-01-11 (월)</td><td>세팅 여유일</td><td class="num">35</td><td class="num">25</td><td class="num">0</td><td class="num">10</td><td class="num red">10</td></tr>
+        <tr><th>22</th><td>2027-01-12 (화)</td><td>교육</td><td class="num">35</td><td class="num">25</td><td class="num">0</td><td class="num">10</td><td class="num red">10</td></tr>
+        <tr><th>23</th><td>2027-01-13 (수)</td><td>교육</td><td class="num">36</td><td class="num">25</td><td class="num">0</td><td class="num">11</td><td class="num red">11</td></tr>
+        <tr><th>24</th><td>2027-01-14 (목)</td><td>교육</td><td class="num">36</td><td class="num">25</td><td class="num">10</td><td class="num">11</td><td class="num red">1</td></tr>
+        <tr><th>25</th><td>2027-01-15 (금)</td><td>교육</td><td class="num">36</td><td class="num">25</td><td class="num">10</td><td class="num">11</td><td class="num red">1</td></tr>
+        <tr><th>26</th><td>2027-01-16 (토)</td><td>회수 여유일</td><td class="num">36</td><td class="num">0</td><td class="num">10</td><td class="num">36</td><td class="num">26</td></tr>
+      </table></div>
+      <div class="tabs"><span>노트북</span><span>교육일정</span><span>대여기록</span><span>상태이력</span><span class="on">가용조회</span><span>설정</span></div>
+    </div>
+    <figcaption>1/12~1/15에 20대가 필요한 경우의 조회 결과. 마지막 열의 빨간 숫자는 필요 대수보다 적은 날입니다 · 화면 재현</figcaption>
+  </figure>
+  <h3>판정별로 할 일</h3>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>판정 (8행)</th><th>뜻</th><th>다음에 할 일</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip ok">✅ 가능</span></td><td>가예약까지 포함해도 남음</td><td>일정 등록 후 진행</td></tr>
+      <tr><td><span class="chip mid">⚠️ 확정 기준 가능 / 가예약 포함 시 N대 부족</span></td><td>확정된 교육만 보면 되지만, 가예약이 모두 확정되면 모자람</td><td>겹치는 가예약 건 담당자와 확정 여부 확인 후 답변</td></tr>
+      <tr><td><span class="chip bad">❌ 부족</span></td><td>확정된 교육만으로도 모자람</td><td>날짜 조정이나 대수 축소를 고객사와 협의</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>왜 기간 합계가 아니라 하루씩 보나요</b>날짜가 다른 교육은 같은 노트북을 돌려 씁니다. 1~3일에 20대, 7~9일에 20대가 나가도 하루에 쓰는 건 20대뿐입니다. 합계로 계산하면 40대가 필요한 것처럼 보여 받을 수 있는 교육을 놓칩니다.</div>
+  <p>모든 교육 앞뒤에는 세팅·회수 여유일(기본 1일씩)이 붙습니다. 그래서 일별 현황에 교육 전날과 다음 날도 나옵니다. 위 예시에서 1/13부터 사용 가능 대수가 35대에서 36대로 늘어난 것은 수리중이던 노트북의 복귀예정일이 1/13이기 때문입니다.</p>
+</article>
+
+<article id="checkout">
+  <h2>교육 전: 출고 처리</h2>
+  <p class="sum">일정 번호만 넣으면 보낼 노트북을 자동으로 골라 주고 기록까지 남깁니다. <b>확정</b> 일정만 출고할 수 있습니다.</p>
+  <span class="path"><b>노트북 관리</b><i>›</i><b>출고 처리</b></span>
+  <ol class="steps">
+    <li><div>설정 탭 B4에 본인 이름이 있는지 확인합니다.</div></li>
+    <li><div>메뉴 <b>노트북 관리 › 출고 처리</b>를 누릅니다.</div></li>
+    <li class="c"><div>일정 번호를 <b>숫자만</b> 입력하고 확인을 누릅니다. EV-002라면 <kbd>2</kbd></div></li>
+    <li class="c"><div>확인창에서 고객사, 교육 기간, 배정된 자산번호를 확인하고 <b>예</b>를 누릅니다.</div></li>
+    <li class="c"><div>오른쪽 아래에 완료 알림이 뜨고, 대여기록에 노트북마다 한 줄이 추가됩니다.</div></li>
+    <li><div>노트북 탭에서 <b>데이터 › 필터 만들기</b>를 누르고 G열(현재 일정ID)을 그 일정으로 거르면 챙길 노트북 목록이 나옵니다.</div></li>
+  </ol>
+  <div class="seq">
+    <figure><div class="lab"><span class="n">3</span> 일정 번호 입력</div><div class="stage">
+      <div class="dlg"><h4>출고 처리 <i>✕</i></h4><p>출고할 일정 번호를 입력하세요.
+EV-___ 에서 숫자만 (예: 4)</p><div class="fld">2</div><div class="bt"><span class="pri">확인</span><span>취소</span></div></div>
+    </div></figure>
+    <figure><div class="lab"><span class="n">4</span> 배정 목록 확인 후 예</div><div class="stage">
+      <div class="dlg"><h4>출고 확인 <i>✕</i></h4><p>EV-002 새솔전자 · 실무 생성형 AI 활용
+교육기간 2027-01-06 ~ 2027-01-07
+
+20대 출고: NB-017, NB-019, NB-020, NB-021, NB-022, NB-023, NB-024, NB-026, NB-027, NB-028, NB-029, NB-030, NB-031, NB-032, NB-034, NB-035, NB-036, NB-037, NB-038, NB-039
+
+진행할까요?</p><div class="bt"><span class="pri">예</span><span>아니요</span></div></div>
+    </div></figure>
+  </div>
+  <figure class="seq" style="grid-template-columns:minmax(0,1fr)"><div class="lab"><span class="n">5</span> 완료 알림과 대여기록</div>
+    <div class="stage left" style="gap:14px">
+      <div class="toast"><b>출고 처리</b>EV-002 · 20대 출고 완료 (반납예정 2027-01-08)</div>
+      <div class="ss" style="width:100%"><div class="gw"><table class="g">
+        <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr>
+        <tr class="h"><th>1</th><td>대여ID</td><td>일정ID</td><td>자산번호</td><td>출고일</td><td>반납예정일</td><td>실제반납일</td><td>반납상태</td><td>처리자</td></tr>
+        <tr><th>16</th><td>RT-0015</td><td>EV-001</td><td>NB-016</td><td class="num">2026-12-07</td><td class="num">2026-12-11</td><td class="num">2026-12-11</td><td><span class="dd">정상</span></td><td>김지원</td></tr>
+        <tr class="new"><th>17</th><td>RT-0016</td><td>EV-002</td><td>NB-017</td><td class="num">2026-12-20</td><td class="num">2027-01-08</td><td></td><td><span class="dd">&nbsp;</span></td><td>김지원</td></tr>
+        <tr class="new"><th>18</th><td>RT-0017</td><td>EV-002</td><td>NB-019</td><td class="num">2026-12-20</td><td class="num">2027-01-08</td><td></td><td><span class="dd">&nbsp;</span></td><td>김지원</td></tr>
+        <tr class="new"><th>19</th><td>RT-0018</td><td>EV-002</td><td>NB-020</td><td class="num">2026-12-20</td><td class="num">2027-01-08</td><td></td><td><span class="dd">&nbsp;</span></td><td>김지원</td></tr>
+        <tr><th>…</th><td class="muted">…</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table></div><div class="tabs"><span>노트북</span><span>교육일정</span><span class="on">대여기록</span><span>상태이력</span><span>가용조회</span><span>설정</span></div></div>
+    </div>
+    <figcaption>새로 추가된 행(파란 배경)은 실제반납일·반납상태가 비어 있다가 반납 처리 때 채워집니다 · 화면 재현</figcaption>
+  </figure>
+  <div class="note"><b>어떤 노트북이 배정되나요</b>상태가 정상이고 보관 중인 노트북 가운데 지금까지 빌려 간 횟수가 적은 것부터 고릅니다. 특정 노트북만 닳지 않게 하기 위해서입니다. 반납예정일은 교육 종료일에 회수 여유일을 더한 날입니다.</div>
+  <h3>이런 안내가 뜨면</h3>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>안내 문구</th><th>뜻</th><th>할 일</th></tr></thead>
+    <tbody>
+      <tr><td>일정상태가 "가예약"입니다</td><td>확정되지 않은 일정</td><td>확정되면 교육일정 탭에서 '확정'으로 바꾼 뒤 다시 출고</td></tr>
+      <tr><td>이미 출고되어 반납 전입니다</td><td>같은 일정을 두 번 출고하려 함</td><td>대여기록에서 이미 나간 노트북 확인</td></tr>
+      <tr><td>노트북이 부족합니다</td><td>보낼 수 있는 노트북이 모자람. 아무것도 처리되지 않음</td><td>앞 교육을 반납 처리했는지, 수리 끝난 노트북을 '정상'으로 바꿨는지 확인</td></tr>
+      <tr><td>일정을 찾을 수 없습니다</td><td>없는 일정 번호</td><td>교육일정 탭에서 번호 확인</td></tr>
+      <tr><td>처리자 이름을 먼저 입력해 주세요</td><td>설정 탭 B4가 비어 있음</td><td>B4에 이름 입력</td></tr>
+    </tbody>
+  </table></div>
+</article>
+
+<article id="return">
+  <h2>교육 후: 반납 처리</h2>
+  <p class="sum">파손·누락된 노트북 번호만 입력하면 나머지는 정상으로 처리되고, 교육일정은 자동으로 '종료'가 됩니다.</p>
+  <span class="path"><b>노트북 관리</b><i>›</i><b>반납 처리</b></span>
+  <ol class="steps">
+    <li><div>돌아온 노트북을 출고 목록과 맞춰 보고, 파손된 것과 안 돌아온 것을 적어 둡니다.</div></li>
+    <li class="c"><div>메뉴 <b>노트북 관리 › 반납 처리</b>를 누르고 일정 번호를 숫자만 입력합니다.</div></li>
+    <li class="c"><div>첫 입력창에 <b>파손된 노트북 번호</b>를 입력합니다. 없으면 빈칸으로 확인.</div></li>
+    <li class="c"><div>두 번째 입력창에 <b>돌아오지 않은 노트북 번호</b>를 입력합니다. 없으면 빈칸으로 확인.</div></li>
+    <li class="c"><div>확인창에서 정상·파손·누락 대수를 확인하고 <b>예</b>를 누릅니다.</div></li>
+    <li class="c"><div>파손이 있었다면 안내창이 뜹니다. <a href="#status">노트북 상태 관리</a>에 따라 복귀예정일을 입력합니다.</div></li>
+  </ol>
+  <div class="seq">
+    <figure><div class="lab"><span class="n">2</span> 일정 번호</div><div class="stage">
+      <div class="dlg"><h4>반납 처리 <i>✕</i></h4><p>반납할 일정 번호를 입력하세요.
+EV-___ 에서 숫자만 (예: 2)</p><div class="fld">2</div><div class="bt"><span class="pri">확인</span><span>취소</span></div></div>
+    </div></figure>
+    <figure><div class="lab"><span class="n">3</span> 파손 번호</div><div class="stage">
+      <div class="dlg"><h4>반납 처리 (1/2) <i>✕</i></h4><p>EV-002 출고 20대
+
+파손된 노트북 번호를 입력하세요. (예: 17, 21)
+없으면 빈칸으로 확인</p><div class="fld">17, 21</div><div class="bt"><span class="pri">확인</span><span>취소</span></div></div>
+    </div></figure>
+    <figure><div class="lab"><span class="n">4</span> 누락 번호</div><div class="stage">
+      <div class="dlg"><h4>반납 처리 (2/2) <i>✕</i></h4><p>회수되지 않은(누락) 노트북 번호를 입력하세요. (예: 30)
+없으면 빈칸으로 확인</p><div class="fld">30</div><div class="bt"><span class="pri">확인</span><span>취소</span></div></div>
+    </div></figure>
+    <figure><div class="lab"><span class="n">5</span> 반납 확인</div><div class="stage">
+      <div class="dlg"><h4>반납 확인 <i>✕</i></h4><p>EV-002 반납: 정상 17 / 파손 2 / 누락 1
+파손: NB-017, NB-021
+누락: NB-030
+반납예정일 2027-01-08
+
+진행할까요?</p><div class="bt"><span class="pri">예</span><span>아니요</span></div></div>
+    </div></figure>
+    <figure><div class="lab"><span class="n">6</span> 파손이 있을 때 안내</div><div class="stage">
+      <div class="dlg"><h4>복귀예정일 입력 필요 <i>✕</i></h4><p>NB-017, NB-021이(가) 수리중으로 바뀌었습니다.
+
+노트북 탭 E열(복귀예정일)에 수리 완료 예정일을 입력해 주세요.
+입력 전까지는 빨간색으로 표시되고, 가용 조회에서도 제외됩니다.</p><div class="bt"><span class="pri">확인</span></div></div>
+    </div></figure>
+  </div>
+  <p style="font-size:13px;color:var(--soft)">입력창과 확인창 · 화면 재현. 문구는 실제 창과 같습니다.</p>
+  <h3>반납 결과에 따라 바뀌는 것</h3>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>결과</th><th>노트북 탭</th><th>이후 할 일</th></tr></thead>
+    <tbody>
+      <tr><td>정상</td><td>위치 → 보관, 현재 일정ID 비워짐</td><td>없음. 다음 교육에 바로 배정됨</td></tr>
+      <tr><td>파손</td><td>상태 → 수리중, 복귀예정일 빈칸(빨간 표시)</td><td>수리를 맡기고 복귀예정일 입력</td></tr>
+      <tr><td>누락</td><td>상태 → 분실. 위치 '출고'와 일정ID는 그대로</td><td>남은 일정ID로 고객사를 찾아 회수 요청</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><b>한 교육의 노트북은 한 번에 반납합니다</b>일부만 먼저 처리할 수 없습니다. 다 돌아온 뒤 처리하고, 끝내 안 돌아온 노트북은 누락으로 입력합니다. 반납예정일보다 늦게 처리하면 확인창과 기록에 "N일 지연 반납"이 붙습니다.</div>
+  <h3>이런 안내가 뜨면</h3>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>안내 문구</th><th>할 일</th></tr></thead>
+    <tbody>
+      <tr><td>반납되지 않은 노트북이 없습니다</td><td>이미 반납했거나 출고 전인 일정입니다. 번호를 확인합니다</td></tr>
+      <tr><td>이 일정에 출고되지 않은 노트북입니다</td><td>파손·누락 번호를 잘못 입력했습니다. 아무것도 바뀌지 않았으니 다시 처리합니다</td></tr>
+      <tr><td>파손과 누락에 모두 입력되었습니다</td><td>한 노트북은 한쪽에만 입력합니다</td></tr>
+    </tbody>
+  </table></div>
+</article>
+
+<article id="status">
+  <h2>노트북 상태 관리</h2>
+  <p class="sum">수리처럼 메뉴 밖에서 생기는 변화는 노트북 탭의 상태(D)와 복귀예정일(E)을 직접 고칩니다. 상태 칸을 바꾸면 상태이력에 "수동 변경"으로 자동 기록됩니다.</p>
+  <figure class="shot">
+    <div class="ss">
+      <div class="gw"><table class="g">
+        <tr><th></th><th>A</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th></tr>
+        <tr><th>1</th><td class="h" style="background:#1f3a5f;color:#fff;font-weight:700">자산번호</td><td style="background:#1f3a5f;color:#fff;font-weight:700">상태</td><td style="background:#1f3a5f;color:#fff;font-weight:700">복귀예정일 ◥</td><td style="background:#1f3a5f;color:#fff;font-weight:700">위치</td><td style="background:#1f3a5f;color:#fff;font-weight:700">현재 일정ID</td><td style="background:#1f3a5f;color:#fff;font-weight:700">비고</td><td></td><td style="font-weight:700">색상 안내</td></tr>
+        <tr><th>2</th><td>NB-001</td><td><span class="dd">정상</span></td><td></td><td><span class="dd">보관</span></td><td></td><td></td><td></td><td class="rd" style="font-weight:400">🟥 수리중인데 복귀예정일 없음 → 수리 완료 예정일 입력</td></tr>
+        <tr><th>3</th><td>NB-002</td><td><span class="dd">정상</span></td><td></td><td><span class="dd">보관</span></td><td></td><td></td><td></td><td class="yl">🟨 복귀예정일이 지났는데 아직 수리중 → 수리 확인 후 상태를 '정상'으로 바꾸거나 날짜 수정</td></tr>
+        <tr><th>…</th><td class="muted">…</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>18</th><td>NB-017</td><td><span class="dd">수리중</span></td><td class="rd"><span class="n">1</span></td><td><span class="dd">보관</span></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>19</th><td>NB-018</td><td><span class="dd">수리중</span></td><td class="num">2027-01-20</td><td><span class="dd">보관</span></td><td></td><td>배터리 교체 진행 중</td><td></td><td></td></tr>
+        <tr><th>22</th><td>NB-021</td><td><span class="dd">수리중</span></td><td class="rd"></td><td><span class="dd">보관</span></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>31</th><td>NB-030</td><td><span class="dd">분실</span></td><td></td><td><span class="dd">출고</span></td><td>EV-002</td><td></td><td></td><td></td></tr>
+      </table></div>
+      <div class="tabs"><span class="on">노트북</span><span>교육일정</span><span>대여기록</span><span>상태이력</span><span>가용조회</span><span>설정</span></div>
+    </div>
+    <figcaption><span class="n">1</span> 파손 반납으로 수리중이 된 노트북은 복귀예정일 칸이 빨갛게 표시됩니다. 오른쪽 J열에 색 안내, E1 칸에 메모(◥)가 있습니다 · 화면 재현(B·C열 생략)</figcaption>
+  </figure>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>상황</th><th>노트북 탭에서 할 일</th></tr></thead>
+    <tbody>
+      <tr><td>점검 중 고장을 발견해 수리를 맡김</td><td>D열 '수리중', E열에 수리 완료 예정일, H열(비고)에 고장 내용</td></tr>
+      <tr><td>수리가 끝나 돌아옴</td><td>D열 '정상', E열 날짜 지움</td></tr>
+      <tr><td>수리 완료가 늦어짐</td><td>E열 날짜를 새 예정일로 수정</td></tr>
+      <tr><td>수리가 불가능해 폐기함</td><td>D열 '폐기', H열에 사유</td></tr>
+      <tr><td>분실됐던 노트북을 회수함</td><td>관리자에게 알림 (위치와 일정ID 정리가 필요)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>복귀예정일 칸의 경고 색</h3>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>색</th><th>뜻</th><th>할 일</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip c-red">빨강</span></td><td>수리중인데 복귀예정일이 없음</td><td>수리 완료 예정일 입력</td></tr>
+      <tr><td><span class="chip c-yel">노랑</span></td><td>복귀예정일이 지났는데 아직 수리중</td><td>수리 업체에 확인한 뒤 '정상'으로 바꾸거나 날짜 수정</td></tr>
+    </tbody>
+  </table></div>
+  <p>복귀예정일이 있는 수리중 노트북은 그 날짜부터 가용 조회에 포함됩니다. 비어 있으면 계속 빠집니다.</p>
+  <h3>상태를 바꾸면 이렇게 기록됩니다</h3>
+  <figure class="shot">
+    <div class="ss"><div class="gw"><table class="g">
+      <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
+      <tr class="h"><th>1</th><td>일시</td><td>자산번호</td><td>변경항목</td><td>이전 값</td><td>변경 값</td><td>사유</td><td>처리자</td></tr>
+      <tr><th>…</th><td class="muted">…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr class="new"><th>58</th><td>2027-01-20 10:12</td><td>NB-018</td><td>상태</td><td>수리중</td><td>정상</td><td>수동 변경</td><td>김지원</td></tr>
+    </table></div><div class="tabs"><span>노트북</span><span>교육일정</span><span>대여기록</span><span class="on">상태이력</span><span>가용조회</span><span>설정</span></div></div>
+    <figcaption>NB-018의 상태를 수리중에서 정상으로 바꾸면 상태이력 맨 아래에 한 줄이 추가됩니다 · 화면 재현</figcaption>
+  </figure>
+  <div class="note warn"><b>상태는 한 칸씩 바꿉니다</b>여러 칸을 한꺼번에 붙여넣거나 채우기로 끌어서 바꾸면 상태이력에 남지 않습니다.</div>
+</article>
+
+<article id="trouble">
+  <h2>문제가 생겼을 때</h2>
+  <p class="sum">대부분은 새로고침이나 권한 승인으로 해결됩니다. 기록이 잘못 남았을 때는 직접 고치지 말고 관리자에게 알립니다.</p>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead>
+    <tbody>
+      <tr><td>상단에 「노트북 관리」 메뉴가 없음</td><td>시트가 막 열려 메뉴가 아직 안 생김</td><td>몇 초 기다리거나 새로고침 <kbd>⌘ R</kbd> / <kbd>Ctrl R</kbd></td></tr>
+      <tr><td>처음 메뉴를 누르자 "승인 필요" 창이 뜸</td><td>이 시트의 자동화가 시트를 다뤄도 되는지 묻는 정상 절차</td><td>계속 › 본인 구글 계정 › 고급 › "(안전하지 않음)으로 이동" › 허용. 사내에서 만든 스크립트라 나오는 경고입니다</td></tr>
+      <tr><td>"스크립트 완료"만 뜨고 변화가 없음</td><td>결과는 가용조회 탭에 써짐</td><td>가용조회 탭에서 결과 확인</td></tr>
+      <tr><td>조회 결과가 예상과 다름</td><td>교육일정의 날짜·일정상태 입력 오류</td><td>날짜 형식(2027-03-02), 일정상태(가예약·확정·종료·취소) 확인</td></tr>
+      <tr><td>상태를 바꿨는데 이력에 없음</td><td>여러 칸을 한꺼번에 바꿨거나 D열이 아닌 칸을 바꿈</td><td>상태 칸을 한 칸씩 다시 바꾸거나 관리자에게 알림</td></tr>
+      <tr><td>출고·반납을 잘못 처리함</td><td>다른 번호 입력, 파손·누락 누락</td><td>직접 고치지 말고 관리자에게 일정 번호와 시각을 알림</td></tr>
+      <tr><td>처음 보는 빨간 오류 창</td><td>설정 문제</td><td>오류 문장을 캡처해 관리자에게 전달</td></tr>
+    </tbody>
+  </table></div>
+</article>
+
+<article id="admin">
+  <h2>관리자 설정과 복구</h2>
+  <p class="sum">설정 탭 값을 바꾸면 다음 실행부터 반영됩니다. 단, 드롭다운 항목의 <b>이름</b>은 바꾸지 않습니다. 자동화가 '정상', '수리중', '보관', '출고', '확정', '가예약' 같은 단어를 기준으로 동작합니다.</p>
+  <figure class="shot">
+    <div class="ss"><div class="gw"><table class="g">
+      <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
+      <tr><th>1</th><td style="font-weight:700">항목</td><td style="font-weight:700">값</td><td></td><td style="font-weight:700">상태 목록</td><td style="font-weight:700">위치 목록</td><td style="font-weight:700">일정상태 목록</td><td style="font-weight:700">반납상태 목록</td></tr>
+      <tr><th>2</th><td>세팅 여유일 (교육 시작 전)</td><td class="y num">1</td><td></td><td>정상</td><td>보관</td><td>가예약</td><td>정상</td></tr>
+      <tr><th>3</th><td>회수 여유일 (교육 종료 후)</td><td class="y num">1</td><td></td><td>수리중</td><td>출고</td><td>확정</td><td>파손</td></tr>
+      <tr><th>4</th><td>처리자 이름</td><td>김지원</td><td></td><td>분실</td><td></td><td>종료</td><td>누락</td></tr>
+      <tr><th>5</th><td></td><td></td><td></td><td>폐기</td><td></td><td>취소</td><td></td></tr>
+    </table></div><div class="tabs"><span>노트북</span><span>교육일정</span><span>대여기록</span><span>상태이력</span><span>가용조회</span><span class="on">설정</span></div></div>
+    <figcaption>설정 탭 · 화면 재현</figcaption>
+  </figure>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>설정 탭 칸</th><th>내용</th><th>바꿀 때</th></tr></thead>
+    <tbody>
+      <tr><td>B2</td><td>세팅 여유일 (기본 1)</td><td>세팅에 더 오래 걸리면 늘림</td></tr>
+      <tr><td>B3</td><td>회수 여유일 (기본 1)</td><td>반납예정일 계산에도 쓰임</td></tr>
+      <tr><td>B4</td><td>처리자 이름</td><td>한 칸을 같이 쓰므로 작업하는 사람이 본인 이름으로 바꿈</td></tr>
+      <tr><td>D~G열</td><td>드롭다운 목록</td><td>항목 추가는 가능(데이터 확인 범위도 늘림), 기존 이름 변경은 금지</td></tr>
+    </tbody>
+  </table></div>
+  <h3>노트북을 새로 들였을 때</h3>
+  <ol class="steps">
+    <li><div>노트북 탭 맨 아래 빈 행에 자산번호(NB-041), 모델, 구입일, 상태 '정상', 위치 '보관'을 입력합니다.</div></li>
+    <li><div>드롭다운(D·F열)과 경고 색(E열) 범위를 새 행까지 늘립니다. <b>데이터 › 데이터 확인</b>, <b>서식 › 조건부 서식</b>에서 범위 끝 행 번호를 고칩니다.</div></li>
+  </ol>
+  <h3>잘못 처리된 기록 되돌리기</h3>
+  <ol class="steps">
+    <li><div><b>파일 › 버전 기록 › 버전 기록 보기</b>에서 잘못 처리하기 직전 시점을 고릅니다.</div></li>
+    <li><div><b>이 버전 복원</b>을 누릅니다. 그 뒤에 다른 사람이 한 작업도 함께 사라지므로, 복원 전에 팀에 알리고 복원 후 그 사이 작업을 다시 처리합니다.</div></li>
+  </ol>
+  <h3>자동화 코드</h3>
+  <p><b>확장 프로그램 › Apps Script</b>에 파일 5개가 있습니다: Code(메뉴·번호 변환), 가용조회, 출고처리, 반납처리, 상태기록. 탭 이름이나 열 순서를 바꾸면 자동화가 멈추므로 코드도 함께 수정해야 합니다. 코드를 고치기 전에는 <b>파일 › 사본 만들기</b>로 만든 복사본에서 먼저 시험합니다.</p>
+</article>
+</main>
+</div>
+
+<style>
+.foot{background:var(--green);color:#cfe4dd;font-size:14px}
+.foot .in{max-width:1240px;margin:auto;padding:28px max(16px,4vw);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.foot a{color:#fff}
+</style>
+<footer class="foot"><div class="in">
+  <span>노트북 자산 대장 도움말 · 교육 운영팀 내부용 · 화면은 재현한 그림이며 데이터는 모두 가상입니다</span>
+  <a href="#top">맨 위로</a>
+</div></footer>
+
+<script>
+{
+  const q=document.getElementById('q'),hits=document.getElementById('hits'),empty=document.getElementById('empty');
+  const arts=[...document.querySelectorAll('#docs article')];
+  const orig=new Map(arts.map(a=>[a,a.innerHTML]));
+  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  function mark(node,re){
+    const walk=document.createTreeWalker(node,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement.closest('.ss,.dlg,.toast')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    const list=[];
+    while(walk.nextNode()){re.lastIndex=0;if(re.test(walk.currentNode.nodeValue))list.push(walk.currentNode)}
+    for(const t of list){const f=document.createDocumentFragment();let last=0;const s=t.nodeValue;s.replace(re,(m,i)=>{f.append(s.slice(last,i));const k=document.createElement('mark');k.textContent=m;f.append(k);last=i+m.length;return m});f.append(s.slice(last));t.replaceWith(f)}
+  }
+  function run(){
+    const v=q.value.trim();
+    arts.forEach(a=>{a.innerHTML=orig.get(a);a.classList.remove('hide')});
+    if(!v){hits.textContent='';empty.style.display='none';return}
+    const words=v.split(/\s+/).filter(Boolean);let n=0;
+    arts.forEach(a=>{
+      const t=a.textContent.toLowerCase();
+      if(words.every(w=>t.includes(w.toLowerCase()))){n++;for(const w of words)mark(a,new RegExp(esc(w),'gi'))}else a.classList.add('hide');
+    });
+    empty.style.display=n?'none':'block';
+    hits.textContent=n?`'${v}' 관련 안내 ${n}개를 아래에 모았습니다.`:`'${v}'와 맞는 안내가 없습니다.`;
+  }
+  let timer;q.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(run,150)});
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run();const f=arts.find(a=>!a.classList.contains('hide'));if(f)f.scrollIntoView({behavior:'smooth'})}});
+
+  const links=[...document.querySelectorAll('#side a')];
+  const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-30% 0px -60% 0px'});
+  arts.forEach(a=>spy.observe(a));
+}
+</script>
+</body>
+</html>
