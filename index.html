@@ -120,10 +120,10 @@ code,kbd{font:600 .92em/1 "Inter Tight",Pretendard,sans-serif}
       <div class="menu-pop" style="right:14px;top:74px"><div class="hv">가용 조회</div><hr><div>출고 처리</div><div>반납 처리</div></div>
       <div class="gw"><table class="g">
         <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
-        <tr><th>1</th><td style="font-weight:700;font-size:14px">노트북 가용 조회</td><td></td><td></td><td></td></tr>
-        <tr><th>3</th><td style="font-weight:700">시작일</td><td class="y num">2027-01-12</td><td></td><td></td></tr>
-        <tr><th>4</th><td style="font-weight:700">종료일</td><td class="y num">2027-01-15</td><td></td><td></td></tr>
-        <tr><th>5</th><td style="font-weight:700">필요대수</td><td class="y num">20</td><td></td><td></td></tr>
+        <tr><th>1</th><td style="font-weight:700;font-size:14px">노트북 가용 조회</td><td class="muted" colspan="3" style="font-style:italic">노란 칸에 입력 후 [조회] 버튼 또는 메뉴 「노트북 관리 → 가용 조회」</td></tr>
+        <tr><th>3</th><td style="font-weight:700">시작일</td><td class="y num">2027-01-12</td><td rowspan="3" style="padding:4px 6px;vertical-align:middle"><span style="display:inline-flex;align-items:center;gap:6px"><span style="background:#1c3a63;color:#fff;border-radius:8px;padding:12px 20px;font-size:15px;white-space:nowrap">🔍 가용 조회</span></span></td><td></td></tr>
+        <tr><th>4</th><td style="font-weight:700">종료일</td><td class="y num">2027-01-15</td><td></td></tr>
+        <tr><th>5</th><td style="font-weight:700">필요대수</td><td class="y num">20</td><td></td></tr>
         <tr class="band"><th>7</th><td>조회 결과</td><td></td><td></td><td></td></tr>
         <tr><th>8</th><td style="font-weight:700">판정</td><td class="rd" colspan="3">❌ 부족 (확정 기준으로도 10대 부족)</td></tr>
         <tr><th>9</th><td>기간 중 최소 가용 대수 (가예약 포함)</td><td>1대</td><td></td><td></td></tr>
@@ -227,7 +227,7 @@ article.hide{display:none}
 
 <article id="start">
   <h2>화면 구성과 꼭 지킬 규칙</h2>
-  <p class="sum">작업은 상단 메뉴 <b>노트북 관리</b>와 가용조회 탭의 <b>[조회]</b> 버튼으로만 합니다. 기록용 탭은 손대지 않는 것이 원칙입니다.</p>
+  <p class="sum">작업은 상단 메뉴 <b>노트북 관리</b>와 가용조회 탭의 <b>[가용 조회]</b> 버튼으로만 합니다. 기록용 탭은 손대지 않는 것이 원칙입니다.</p>
   <figure class="shot">
     <div class="ss" style="position:relative">
       <div class="tb"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M0 2a2 2 0 012-2h8l6 6v12a2 2 0 01-2 2H2a2 2 0 01-2-2z" fill="#0f9d58"/><path d="M3 9h10v7H3z" fill="#fff"/></svg>노트북 자산대장</div>
@@ -300,20 +300,21 @@ article.hide{display:none}
 
 <article id="availability">
   <h2>수주 문의가 왔을 때: 가용 조회</h2>
-  <p class="sum">교육 기간과 필요 대수를 넣고 [조회]를 누르면 바로 판정이 나옵니다. 조회는 아무것도 바꾸지 않으니 몇 번이든 눌러도 됩니다.</p>
-  <span class="path"><b>가용조회 탭</b><i>›</i><b>[조회]</b><i>또는</i><b>노트북 관리</b><i>›</i><b>가용 조회</b></span>
+  <p class="sum">교육 기간과 필요 대수를 넣고 <b>[가용 조회]</b> 버튼을 누르면 바로 판정이 나옵니다. 조회는 아무것도 바꾸지 않으니 몇 번이든 눌러도 됩니다.</p>
+  <span class="path"><b>가용조회 탭</b><i>›</i><b>[가용 조회] 버튼</b><i>또는</i><b>노트북 관리</b><i>›</i><b>가용 조회</b></span>
   <ol class="steps">
     <li class="c"><div>노란 칸에 입력합니다: <b>B3 시작일</b>, <b>B4 종료일</b>, <b>B5 필요대수</b>. 날짜는 교육 기간 그대로 넣습니다.</div></li>
-    <li class="c"><div><b>[조회]</b> 버튼을 누릅니다.</div></li>
+    <li class="c"><div>입력칸 오른쪽의 남색 <b>[가용 조회]</b> 버튼을 누릅니다.</div></li>
     <li class="c"><div>8행부터 판정과 결과가 채워집니다. 다른 탭에서 메뉴로 실행했다면 가용조회 탭으로 이동해 확인합니다.</div></li>
   </ol>
   <figure class="shot">
     <div class="ss">
       <div class="gw"><table class="g">
         <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
-        <tr><th>1</th><td style="font-weight:700;font-size:14px">노트북 가용 조회</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-        <tr><th>3</th><td style="font-weight:700">시작일</td><td class="y num"><span class="n" style="float:left">1</span>2027-01-12</td><td></td><td class="muted" colspan="4" style="font-style:italic">노란 칸에 입력 후 [조회] 버튼 또는 메뉴 「노트북 관리 → 가용 조회」</td></tr>
-        <tr><th>4</th><td style="font-weight:700">종료일</td><td class="y num">2027-01-15</td><td></td><td rowspan="2" style="padding:6px"><span style="display:inline-flex;align-items:center;gap:6px"><span style="background:#f2a23c;color:#202124;border-radius:6px;padding:8px 22px;font-size:14px">조회</span><span class="n">2</span></span></td><td></td><td></td><td></td></tr>
+        <tr><th>1</th><td style="font-weight:700;font-size:14px">노트북 가용 조회</td><td class="muted" colspan="6" style="font-style:italic">노란 칸에 입력 후 [조회] 버튼 또는 메뉴 「노트북 관리 → 가용 조회」</td></tr>
+        <tr><th>2</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>3</th><td style="font-weight:700">시작일</td><td class="y num"><span class="n" style="float:left">1</span>2027-01-12</td><td rowspan="3" style="padding:4px 6px;vertical-align:middle"><span style="display:inline-flex;align-items:center;gap:6px"><span style="background:#1c3a63;color:#fff;border-radius:8px;padding:12px 20px;font-size:15px;white-space:nowrap">🔍 가용 조회</span><span class="n">2</span></span></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>4</th><td style="font-weight:700">종료일</td><td class="y num">2027-01-15</td><td></td><td></td><td></td><td></td></tr>
         <tr><th>5</th><td style="font-weight:700">필요대수</td><td class="y num">20</td><td></td><td></td><td></td><td></td></tr>
         <tr class="band"><th>7</th><td>조회 결과</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
         <tr><th>8</th><td style="font-weight:700"><span class="n">3</span> 판정</td><td class="rd" colspan="2">❌ 부족 (확정 기준으로도 10대 부족)</td><td></td><td></td><td></td><td></td></tr>
